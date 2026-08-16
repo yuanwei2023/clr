@@ -32,6 +32,9 @@ class Signal : public device::Signal {
 class IpcSignal : public device::Signal {
  private:
   hsa_signal_t signal_;
+  //! GPU-accessible host-locked pointer to the imported signal memory.
+  //! Populated on IpcImport(); null until then (see getGpuHandle()).
+  void* gpu_ptr_ = nullptr;
 
  public:
   IpcSignal() { signal_.handle = 0; }

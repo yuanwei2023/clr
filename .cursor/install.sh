@@ -109,11 +109,16 @@ else
   log "rocr-runtime with image v2 API already installed; skipping HSA build"
 fi
 
-# --- 4. Dynamic loader configuration --------------------------------------
+# --- 4. Dynamic loader + OpenCL ICD directory -----------------------------
 log "Registering ROCm libraries with the dynamic loader"
 printf '/opt/rocm/lib\n/opt/rocm/lib/llvm/lib\n' \
   | sudo tee /etc/ld.so.conf.d/rocm.conf >/dev/null
 sudo ldconfig
+
+# Ensure the OpenCL vendor ICD directory exists so a freshly built
+# libamdocl64.so can be registered (echo <path> > amdocl64.icd) and picked up
+# by clinfo / any OpenCL app without extra setup.
+sudo mkdir -p /etc/OpenCL/vendors
 
 log "Environment ready."
 cat <<EOF

@@ -1,0 +1,5 @@
+{
+  "name": "AMD CLR (HIP + OpenCL)",
+  "user": "ubuntu",
+  "install": "bash ./.cursor/install.sh"
+}
